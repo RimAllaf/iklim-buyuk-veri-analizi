@@ -234,3 +234,6 @@ data/aggregated/
 
 # 02_veri_temizleme: veri kalite raporu tabloları GitHub'a yüklenir
 !02_veri_temizleme/ciktilar/*.csv
+
+# 03_spark_aggregation: özet analiz ve benchmark tabloları GitHub'a yüklenir
+!03_spark_aggregation/ciktilar/*.csv
