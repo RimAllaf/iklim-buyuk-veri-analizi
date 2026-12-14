@@ -1,0 +1,25 @@
+deney_turu,olcek_satir,arac_veya_format,sure_sn,boyut_veya_ram_mb,notlar
+olcek_karsilastirma,100000,PySpark,0.566,0.49,"Okuma + filtre + groupBy(bolge, yil)"
+olcek_karsilastirma,100000,Pandas,0.298,18.31,"Okuma + filtre + groupby(bolge, yil)"
+olcek_karsilastirma,1000000,PySpark,0.723,7.75,"Okuma + filtre + groupBy(bolge, yil)"
+olcek_karsilastirma,1000000,Pandas,2.031,181.48,"Okuma + filtre + groupby(bolge, yil)"
+olcek_karsilastirma,5000000,PySpark,2.177,41.69,"Okuma + filtre + groupBy(bolge, yil)"
+olcek_karsilastirma,5000000,Pandas,6.224,907.93,"Okuma + filtre + groupby(bolge, yil)"
+olcek_karsilastirma,23983762,PySpark,5.075,188.64,"Okuma + filtre + groupBy(bolge, yil)"
+olcek_karsilastirma,23983762,Pandas,,,Tek makine RAM sınırı (boş RAM: 4.2 GB)
+format_boyut_yazma,1000000,CSV,7.265,54.35,Disk boyutu ve yazma süresi
+format_tam_sorgu,1000000,CSV,3.586,54.35,Tam tarama groupBy(bolge)
+format_secili_sorgu,1000000,CSV,1.835,54.35,Column Pruning + Predicate Pushdown (adet=1069)
+format_boyut_yazma,1000000,Parquet (Snappy),2.049,7.7,Disk boyutu ve yazma süresi
+format_tam_sorgu,1000000,Parquet (Snappy),0.724,7.7,Tam tarama groupBy(bolge)
+format_secili_sorgu,1000000,Parquet (Snappy),0.522,7.7,Column Pruning + Predicate Pushdown (adet=1069)
+format_boyut_yazma,1000000,ORC (Snappy),7.937,14.4,Disk boyutu ve yazma süresi
+format_tam_sorgu,1000000,ORC (Snappy),1.256,14.4,Tam tarama groupBy(bolge)
+format_secili_sorgu,1000000,ORC (Snappy),0.544,14.4,Column Pruning + Predicate Pushdown (adet=1069)
+partition_pruning,23983762,Tek Yıl (yil=2020 Partition),0.915,,Yalnızca yil=2020 klasörü okundu
+partition_pruning,23983762,Tüm 31 Yıl (1995-2025),3.213,,Tüm 31 klasör tarandı
+cache_etkisi,5000000,Cache Yok (2 Sorgu),1.639,,Her sorgu diskten tekrar okudu
+cache_etkisi,5000000,Cache İlk Sorgu (Isıtma),17.238,,Okuma + belleğe yazma
+cache_etkisi,5000000,Cache İkinci Sorgu (RAM),1.329,,Disk I/O olmadan bellekten okuma
+rdd_vs_dataframe,729288,DataFrame API,0.686,,Catalyst Optimizer + Tungsten
+rdd_vs_dataframe,729288,RDD (reduceByKey),7.189,,Python SerDe maliyeti

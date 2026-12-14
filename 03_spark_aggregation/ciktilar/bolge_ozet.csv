@@ -1,0 +1,6 @@
+bolge,satir_sayisi,istasyon_sayisi,ort_temp_tum,ort_temp_olculen,ort_temp_saf_gozlem,ort_tmin_olculen,ort_tmax_olculen,ort_prcp_olculen,ort_rhum,ort_wspd,ort_tsun_dk
+Akdeniz,3177053,497,16.82,16.82,16.83,12.12,21.6,1.83,69.51,12.2,389.1
+Balkanlar,1264437,262,10.96,10.85,10.86,6.21,16.25,2.19,74.05,9.41,339.0
+Kuzey_Avrupa,4612713,753,6.54,6.44,6.44,3.02,9.58,2.18,80.32,16.46,188.8
+Orta_Avrupa,14242393,1921,10.11,10.11,10.12,5.94,14.43,2.18,78.06,13.42,281.1
+Turkiye,687166,103,14.8,14.74,14.75,9.03,20.4,1.96,64.29,10.55,

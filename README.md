@@ -9,7 +9,7 @@
 | :--- | :--- | :--- | :--- |
 | Öğrenci 1 | **Rim** | Çok yıllı hava durumu veri setini hazırlar. | `01_veri_hazirlama/` |
 | Öğrenci 2 | **Betül** | Eksik istasyon/gün kayıtlarını temizler ve kalite kontrolü yapar. | `02_veri_temizleme/` |
-| Öğrenci 3 | **Esra** | Spark ile bölge, yıl, ay ve istasyon bazlı aggregation yapar. | `03_spark_aggregation/` |
+| Öğrenci 3 | **Esra Sağdıç** | Spark ile bölge, yıl, ay ve istasyon bazlı aggregation yapar. | `03_spark_aggregation/` |
 | Öğrenci 4 | *(Eklenecek)* | Sıcaklık/yağış tahmini veya ekstrem olay sınıflandırması geliştirir. | `04_makine_ogrenmesi/` |
 | Öğrenci 5 | *(Eklenecek)* | Uzun dönem trend görselleştirmesi ve dosya formatı performans karşılaştırması yapar. | `05_gorsellestirme_benchmark/` |
 
@@ -81,3 +81,14 @@ Ham veri kalite kontrolünden geçirilip temizlendi. **Sonraki adımlar (Spark a
 | `yil` | Yıl (klasör adından gelir) |
 
 > **Önemli:** Uzun dönem trend analizlerinde `*_tahmin = False`, ekstrem değer analizlerinde `*_aykiri` filtresi kullanılmalıdır. İstasyon seçimi için `stations_metadata_temiz.csv` içindeki `kalite_sinifi` kolonu kullanılabilir (`A`: ≥ 20 yıl ve ≥ %90 kapsam, 1.438 istasyon).
+
+---
+
+## Spark Aggregation ve Büyük Veri Analizi (Öğrenci 3: Esra Sağdıç)
+Temiz veri seti (`data/clean/weather_clean/`) üzerinde **PySpark 3.5 DataFrame API, Window Functions, Broadcast Join ve Spark SQL** kullanılarak büyük ölçekli iklim özetleri ve performans deneyleri hazırlanmıştır. Ayrıntılar: [`03_spark_aggregation/README.md`](03_spark_aggregation/README.md) · Rapor: [`03_spark_aggregation/spark_analiz_raporu.md`](03_spark_aggregation/spark_analiz_raporu.md)
+
+* **Ana Notebook (Colab / Jupyter):** [`03_spark_aggregation/03_spark_aggregation.ipynb`](03_spark_aggregation/03_spark_aggregation.ipynb)
+* **Üretilen Özet Parquet Çıktıları (`data/aggregated/`):**
+  * `bolge_yillik_ozet.parquet` · `bolge_aylik_mevsimsellik.parquet` · `istasyon_ozet.parquet`
+  * `iklim_anomalisi_yillik.parquet` · `ekstrem_olaylar_yillik.parquet`
+* **Özet CSV Tabloları ve Grafikler:** `03_spark_aggregation/ciktilar/` ve `03_spark_aggregation/ciktilar/grafikler/`
