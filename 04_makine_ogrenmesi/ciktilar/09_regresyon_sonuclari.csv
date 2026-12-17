@@ -1,0 +1,10 @@
+model,kume,mae,rmse,r2,sapma
+R0 Kalıcılık,dogrulama,2.213,2.964,0.8942,-0.007
+R0 Kalıcılık,test,2.26,3.019,0.8914,0.003
+R0 Kalıcılık,ek_test,2.2,2.954,0.8962,0.0
+R1 Linear Regression,dogrulama,2.07,2.696,0.9124,-0.089
+R1 Linear Regression,test,2.118,2.746,0.9102,-0.212
+R1 Linear Regression,ek_test,2.063,2.68,0.9146,-0.212
+R2 GBT Regressor,dogrulama,1.992,2.6,0.9185,-0.086
+R2 GBT Regressor,test,2.028,2.648,0.9165,-0.215
+R2 GBT Regressor,ek_test,1.962,2.565,0.9218,-0.231

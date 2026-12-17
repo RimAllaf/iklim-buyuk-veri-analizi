@@ -1,0 +1,11 @@
+bolge,model,mae,rmse,r2,sapma
+Turkiye,R0 Kalıcılık,1.965,2.67,0.9299,-0.004
+Akdeniz,R0 Kalıcılık,1.884,2.578,0.8882,-0.001
+Balkanlar,R0 Kalıcılık,2.408,3.213,0.9043,-0.004
+Orta_Avrupa,R0 Kalıcılık,2.434,3.203,0.868,0.007
+Kuzey_Avrupa,R0 Kalıcılık,1.923,2.615,0.8984,-0.006
+Turkiye,R2 GBT Regressor,1.865,2.45,0.9409,-0.141
+Akdeniz,R2 GBT Regressor,1.746,2.325,0.9091,-0.125
+Balkanlar,R2 GBT Regressor,2.231,2.903,0.9219,-0.207
+Orta_Avrupa,R2 GBT Regressor,2.154,2.777,0.9008,-0.255
+Kuzey_Avrupa,R2 GBT Regressor,1.766,2.354,0.9177,-0.153

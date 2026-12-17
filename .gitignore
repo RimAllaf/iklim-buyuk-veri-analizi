@@ -237,3 +237,6 @@ data/aggregated/
 
 # 03_spark_aggregation: özet analiz ve benchmark tabloları GitHub'a yüklenir
 !03_spark_aggregation/ciktilar/*.csv
+
+# Öğrenci 4: ara model çıktıları ve önbellek
+data/ml/
