@@ -23,7 +23,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 7 | Basit karşılaştırma modeli (baseline) | ✅ |
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ✅ |
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ✅ |
-| 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ⏳ |
+| 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ✅ |
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ⏳ |
 | 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ⏳ |
 | 13 | Rapor (`model_raporu.md`) | ⏳ |
@@ -152,3 +152,14 @@ Pipeline: `Imputer` (medyan, yalnızca eğitimde öğrenilir) → `VectorAssembl
 * Tablolar: `ciktilar/09_regresyon_sonuclari.csv`, `ciktilar/09_regresyon_bolge.csv`
 
 ![Regresyon](ciktilar/grafikler/09_regresyon.png)
+
+### Adım 10 · Ayrıntılı değerlendirme (test 2018–2020)
+* **PR eğrisi:** GBT ve Random Forest her recall seviyesinde LR ve B2'nin üzerinde. GBT'nin en emin olduğu günlerde precision %80–90.
+* **Karışıklık matrisi (GBT, eşik 0,80):** 155.708 aşırı sıcak günün 98.359'u yakalandı (recall %63,2). Uyarıların %57,8'i doğru. Normal günlerin %8,3'ünde yanlış alarm.
+* **Bölgeler (AP):** Türkiye 0,60 · Akdeniz 0,53 · Balkanlar 0,60 · Orta Avrupa 0,65 · Kuzey Avrupa 0,64. GBT 5 bölgenin hepsinde B2'yi geçiyor. Az verili Türkiye ve Balkanlar'da da başarılı, çünkü özellikler istasyonun kendi eşiğine göreli.
+* **Yıllar:** 2015–2025 arasında 11 yılın hepsinde GBT en iyi model. AP 0,56–0,67 arasında, zamanla düşüş yok.
+* Tablolar: `ciktilar/10_bolge_basari.csv`, `ciktilar/10_yil_basari.csv`, `ciktilar/10_karisiklik_matrisi_gbt_test.csv`
+
+![PR ve ROC](ciktilar/grafikler/10_pr_roc_egrileri.png)
+![Karışıklık matrisi](ciktilar/grafikler/10_karisiklik_matrisi.png)
+![Bölge ve yıl](ciktilar/grafikler/10_bolge_yil_basari.png)
