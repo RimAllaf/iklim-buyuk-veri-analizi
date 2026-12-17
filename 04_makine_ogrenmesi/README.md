@@ -1,6 +1,6 @@
 # 04 - Makine Öğrenmesi: Ekstrem Sıcak Gün Tahmini (Spark MLlib)
 
-**Öğrenci 4:** Tuana  
+**Öğrenci 4:** Tuana Ünal  
 **Girdi:** `data/clean/weather_clean/` (Öğrenci 2, 23.983.762 satır) ve `data/clean/stations_metadata_temiz.csv`  
 **Durum:** 🚧 Çalışma sürüyor. Her adım ayrı bir commit olarak eklenir.
 
@@ -15,7 +15,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | Adım | İçerik | Durum |
 | :--- | :--- | :---: |
 | 1 | Ortam kurulumu, klasör iskeleti | ✅ |
-| 2 | Temiz verinin yüklenmesi (Colab / Drive / yerel) | ⏳ |
+| 2 | Temiz verinin yüklenmesi (Colab / Drive / yerel) | ✅ |
 | 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ⏳ |
 | 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ⏳ |
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ⏳ |
@@ -44,3 +44,9 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 | `requirements.txt` | Gerekli Python paketleri |
 | `ciktilar/` | Metrik tabloları (CSV) |
 | `ciktilar/grafikler/` | Model grafikleri (PNG) |
+
+## Adım Adım Sonuçlar
+
+### Adım 2 · Veri yükleme
+* 31 yıllık Parquet dosyası Spark ile okundu: **23.983.762 satır · 52 kolon · 3.536 istasyon** (Öğrenci 2'nin raporuyla birebir aynı).
+* Tüm verinin okunup sayılması yerel Spark'ta **3,5 saniye** sürdü (12 çekirdek, 8 GB driver belleği).
