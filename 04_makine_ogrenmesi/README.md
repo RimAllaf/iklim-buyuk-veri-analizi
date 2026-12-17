@@ -39,7 +39,8 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 
 ## Ortam
 * **Yerel:** Windows 11, 12 çekirdek, 15 GB RAM, Java 21, Python 3.12, **PySpark 4.0.5** (Local Mode)
-* **Colab:** Notebook, Öğrenci 3'ün notebook'u gibi Google Colab'da da çalışacak şekilde yazılır.
+* **Colab:** Veri bulunamazsa notebook temiz veriyi Drive'dan otomatik indirir. Notebook yerel bilgisayarda çalıştırıldı, Colab'da denenmedi.
+* **Tekrar çalıştırma:** Eğitilmiş modellerin sonuçları `data/ml/` klasöründe tutulur (GitHub'a gönderilmez). Bu klasör yoksa notebook tüm modelleri baştan eğitir; bu yüzden ilk çalıştırma uzun sürer.
 
 ```bash
 pip install -r 04_makine_ogrenmesi/requirements.txt
@@ -48,10 +49,14 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 ## Klasördeki Dosyalar
 | Dosya | Açıklama |
 | :--- | :--- |
-| `04_makine_ogrenmesi.ipynb` | Ana notebook (adım adım genişletilir) |
+| `04_makine_ogrenmesi.ipynb` | Ana notebook: 12 bölüm, çalıştırılmış hali ve çıktılarıyla |
+| `model_raporu.md` | Kısa teknik rapor: sonuçlar ve yorumları |
 | `requirements.txt` | Gerekli Python paketleri |
-| `ciktilar/` | Metrik tabloları (CSV) |
-| `ciktilar/grafikler/` | Model grafikleri (PNG) |
+| `ciktilar/` | Adım adım sonuç tabloları (CSV) |
+| `ciktilar/grafikler/` | Mimari şema ve model grafikleri (PNG) |
+
+## Mimari
+![Mimari](ciktilar/grafikler/00_mimari.png)
 
 ## Adım Adım Sonuçlar
 

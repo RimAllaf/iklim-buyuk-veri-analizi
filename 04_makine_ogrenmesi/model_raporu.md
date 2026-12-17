@@ -14,6 +14,8 @@
 
 ## 2. Mimari
 
+![Mimari](ciktilar/grafikler/00_mimari.png)
+
 ```
 weather_clean/ (31 yıllık Parquet, 24 M satır)
    │  Spark: filtre (~tmax_tahmin, ~tmax_aykiri) + broadcast join (A sınıfı istasyonlar)
