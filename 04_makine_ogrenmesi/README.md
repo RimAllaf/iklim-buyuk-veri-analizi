@@ -35,7 +35,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ✅ |
 | 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ✅ |
 | 13 | Rapor (`model_raporu.md`) | ✅ |
-| 14 | Teslim ve ana README güncellemesi | ⏳ |
+| 14 | Teslim ve ana README güncellemesi | ✅ |
 
 ## Ortam
 * **Yerel:** Windows 11, 12 çekirdek, 15 GB RAM, Java 21, Python 3.12, **PySpark 4.0.5** (Local Mode)

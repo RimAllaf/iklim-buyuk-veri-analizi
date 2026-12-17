@@ -10,7 +10,7 @@
 | Öğrenci 1 | **Rim** | Çok yıllı hava durumu veri setini hazırlar. | `01_veri_hazirlama/` |
 | Öğrenci 2 | **Betül** | Eksik istasyon/gün kayıtlarını temizler ve kalite kontrolü yapar. | `02_veri_temizleme/` |
 | Öğrenci 3 | **Esra Sağdıç** | Spark ile bölge, yıl, ay ve istasyon bazlı aggregation yapar. | `03_spark_aggregation/` |
-| Öğrenci 4 | *(Eklenecek)* | Sıcaklık/yağış tahmini veya ekstrem olay sınıflandırması geliştirir. | `04_makine_ogrenmesi/` |
+| Öğrenci 4 | **Tuana Ünal** | Sıcaklık/yağış tahmini veya ekstrem olay sınıflandırması geliştirir. | `04_makine_ogrenmesi/` |
 | Öğrenci 5 | *(Eklenecek)* | Uzun dönem trend görselleştirmesi ve dosya formatı performans karşılaştırması yapar. | `05_gorsellestirme_benchmark/` |
 
 ---
@@ -92,3 +92,23 @@ Temiz veri seti (`data/clean/weather_clean/`) üzerinde **PySpark 3.5 DataFrame 
   * `bolge_yillik_ozet.parquet` · `bolge_aylik_mevsimsellik.parquet` · `istasyon_ozet.parquet`
   * `iklim_anomalisi_yillik.parquet` · `ekstrem_olaylar_yillik.parquet`
 * **Özet CSV Tabloları ve Grafikler:** `03_spark_aggregation/ciktilar/` ve `03_spark_aggregation/ciktilar/grafikler/`
+
+---
+
+## Makine Öğrenmesi: Ekstrem Sıcak Gün Tahmini (Öğrenci 4: Tuana Ünal)
+Temiz veri seti üzerinde **PySpark 4.0 MLlib** ile bir istasyonda **yarın aşırı sıcak gün** (istasyonun o ayki 1995–2014 90. persentilini aşan `tmax`) olup olmayacağı tahmin edildi. Ayrıntılar: [`04_makine_ogrenmesi/README.md`](04_makine_ogrenmesi/README.md) · Rapor: [`04_makine_ogrenmesi/model_raporu.md`](04_makine_ogrenmesi/model_raporu.md)
+
+* **Ana Notebook (Colab / Jupyter):** [`04_makine_ogrenmesi/04_makine_ogrenmesi.ipynb`](04_makine_ogrenmesi/04_makine_ogrenmesi.ipynb)
+* **Veri:** A sınıfı 1.100 istasyon · 9,82 M satır × 30 özellik (Spark Window: lag/lead/rangeBetween) · zamana göre bölme (eğitim 1995–2014, test 2018–2020, ek test 2021–2025)
+* **Modeller:** Logistic Regression, Random Forest, GBT (sınıflandırma) · Linear Regression, GBT Regressor (yarının `tmax` değeri)
+
+| Sonuç (test 2018–2020) | Değer |
+| :--- | :--- |
+| En iyi model | **GBT**, PR-AUC **0,632** (en iyi basit kural 0,559, rastgele 0,153) |
+| Yakalanan aşırı sıcak gün / uyarı doğruluğu | %63 / %58 |
+| 2021–2025 (ek test) | PR-AUC 0,633: ısınmaya rağmen başarı korundu |
+| Regresyon (yarının `tmax`) | MAE 2,03 °C, R² 0,917 |
+| Ölçek deneyi | 100 B → 6,17 M satır: 40 → 144 sn; başarı 1 M satırdan sonra doyuyor |
+
+* **Bulgu:** Aynı 1995–2014 eşiğiyle aşırı sıcak gün oranı her bölgede %9,5'ten 2021–2025'te %15–17'ye çıktı.
+* **Çıktılar:** `04_makine_ogrenmesi/ciktilar/` (CSV tabloları) ve `04_makine_ogrenmesi/ciktilar/grafikler/`
