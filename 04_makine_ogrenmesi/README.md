@@ -20,7 +20,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ✅ |
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ✅ |
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ✅ |
-| 7 | Basit karşılaştırma modeli (baseline) | ⏳ |
+| 7 | Basit karşılaştırma modeli (baseline) | ✅ |
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ⏳ |
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ⏳ |
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ⏳ |
@@ -106,3 +106,17 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 * Tablolar: `ciktilar/06_zaman_bolmesi.csv`, `ciktilar/06_bolge_kume.csv`
 
 ![Zaman bölmesi](ciktilar/grafikler/06_zaman_bolmesi.png)
+
+### Adım 7 · Baseline (test kümesi 2018–2020)
+| Baseline | Kural | PR-AUC | ROC-AUC | F1 |
+| :--- | :--- | ---: | ---: | ---: |
+| B0 Rastgele | Bilgi kullanmaz | 0,153 | 0,500 | – |
+| B1 Kalıcılık | Yarın = bugün | 0,465 | 0,738 | 0,555 |
+| B2 Eşiğe yakınlık | `tmax_0 − esik_yarin ≥ −0,5 °C` (eşik doğrulamada seçildi) | **0,559** | **0,876** | **0,574** |
+
+* **Accuracy yanıltıcı:** Her güne "normal" diyen kural bile test kümesinde %84,7 accuracy alır. Ana ölçüt bu yüzden PR-AUC.
+* **ML modellerinin geçmesi gereken çıta:** PR-AUC > 0,56 ve F1 > 0,57.
+* Ortak değerlendirme fonksiyonu (`degerlendir`): Spark `BinaryClassificationEvaluator` + dağıtık karışıklık matrisi. Karar eşiği yalnızca doğrulama kümesinde seçiliyor (`esik_sec`).
+* Tablo: `ciktilar/07_baseline_sonuclari.csv`
+
+![Baseline](ciktilar/grafikler/07_baseline.png)
