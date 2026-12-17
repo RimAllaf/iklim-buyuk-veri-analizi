@@ -18,7 +18,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 2 | Temiz verinin yüklenmesi (Colab / Drive / yerel) | ✅ |
 | 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ✅ |
 | 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ✅ |
-| 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ⏳ |
+| 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ✅ |
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ⏳ |
 | 7 | Basit karşılaştırma modeli (baseline) | ⏳ |
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ⏳ |
@@ -82,3 +82,13 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 * Tablolar: `ciktilar/04_istasyon_ay_esikleri.csv`, `ciktilar/04_sinif_dagilimi_yil_bolge.csv`, `ciktilar/04_sinif_dagilimi_donem.csv`
 
 ![Sınıf dağılımı](ciktilar/grafikler/04_sinif_dagilimi_yillik.png)
+
+### Adım 5 · Özellik mühendisliği (Spark Window)
+* **9.823.916 satır × 30 özellik.** Hedef: yarının etiketi (`lead`). Özellikler yalnızca bugün ve öncesine ait.
+* **Takvim kontrolü:** `lag`/`lead` sonucu yalnızca tarih farkı tam *k* gün ise kullanılır. Hareketli ortalamalar `rangeBetween` ile takvim günü aralığına göre hesaplanır.
+* **Spark planı:** 4 `Window` operatörü, yalnızca 2 `Sort` (aynı partition ve sıralama paylaşılıyor). Süre 13,6 sn.
+* **En güçlü özellikler** (hedefle korelasyon): `ekstrem_0` +0,45 (sıcak hava dalgası kalıcılığı), `fark_esik_yarin` +0,42, `fark_ort30` +0,32, `ekstrem_say7` +0,30. Nem ve yağış negatif yönde.
+* Basınç (%41), rüzgâr (%33) ve yağış (%23) kolonlarında eksik değer var. 8. adımda eğitim verisinin medyanı ile doldurulacak.
+* Tablo: `ciktilar/05_ozellik_ozeti.csv`
+
+![Özellik korelasyonu](ciktilar/grafikler/05_ozellik_korelasyon.png)
