@@ -22,7 +22,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ✅ |
 | 7 | Basit karşılaştırma modeli (baseline) | ✅ |
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ✅ |
-| 9 | Ek regresyon modeli: yarının `tmax` tahmini | ⏳ |
+| 9 | Ek regresyon modeli: yarının `tmax` tahmini | ✅ |
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ⏳ |
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ⏳ |
 | 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ⏳ |
@@ -138,3 +138,17 @@ Pipeline: `Imputer` (medyan, yalnızca eğitimde öğrenilir) → `VectorAssembl
 
 ![Model karşılaştırma](ciktilar/grafikler/08_model_karsilastirma.png)
 ![Eğitim süreleri](ciktilar/grafikler/08_egitim_sureleri.png)
+
+### Adım 9 · Regresyon: yarının `tmax` değeri
+| Model (test 2018–2020) | MAE (°C) | RMSE (°C) | R² | Ortalama sapma (°C) |
+| :--- | ---: | ---: | ---: | ---: |
+| R0 Kalıcılık | 2,26 | 3,02 | 0,891 | +0,00 |
+| R1 Linear Regression | 2,12 | 2,75 | 0,910 | −0,21 |
+| **R2 GBT Regressor** | **2,03** | **2,65** | **0,917** | −0,21 |
+
+* **GBT kalıcılığa göre daha iyi:** MAE %10, RMSE %12 azaldı. Model özellikle büyük hataları azaltıyor.
+* **Sistematik sapma:** Modeller sonraki yılları 0,2 °C serin tahmin ediyor, çünkü 1995–2014 ile eğitildiler. Bu, ısınmanın regresyondaki izi.
+* **Kuyruk sorunu:** R² 0,92 yüksek olmasına rağmen sınıflandırmada PR-AUC 0,63'te kalıyor. Aşırı sıcak gün dağılımın kuyruğu; ortalamayı iyi tahmin etmek kuyruğu ayırt etmeye yetmiyor.
+* Tablolar: `ciktilar/09_regresyon_sonuclari.csv`, `ciktilar/09_regresyon_bolge.csv`
+
+![Regresyon](ciktilar/grafikler/09_regresyon.png)
