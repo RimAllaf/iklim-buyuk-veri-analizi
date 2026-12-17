@@ -1,0 +1,9 @@
+arac,satir,egitim_sn,test_pr_auc,python_ram_mb,toplama_sn,not
+Spark MLlib GBT,99879,39.7,0.6014,,,
+scikit-learn HistGBT,99879,4.7,0.6175,,1.4,
+Spark MLlib GBT,999361,53.0,0.628,,,
+scikit-learn HistGBT,999361,3.0,0.6253,469.4,2.1,
+Spark MLlib GBT,4999065,126.8,0.6299,,,
+scikit-learn HistGBT,4999065,,,3661.0,,Atlandı: tahmini bellek ihtiyacı boş RAM'in %60'ını aşıyor
+Spark MLlib GBT,6169442,144.4,0.6316,,,
+scikit-learn HistGBT,6169442,,,4519.0,,Atlandı: tahmini bellek ihtiyacı boş RAM'in %60'ını aşıyor

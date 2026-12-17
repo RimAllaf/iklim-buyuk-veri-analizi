@@ -1,0 +1,6 @@
+model,durum,egitim_sn
+Logistic Regression,önbelleksiz,10.1
+Logistic Regression,önbellekli (persist),4.5
+GBT,önbelleksiz,58.2
+GBT,önbellekli (persist),53.5
+(önbelleğe alma),persist + count,3.0

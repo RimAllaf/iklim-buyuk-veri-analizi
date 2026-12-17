@@ -25,7 +25,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ✅ |
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ✅ |
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ✅ |
-| 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ⏳ |
+| 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ✅ |
 | 13 | Rapor (`model_raporu.md`) | ⏳ |
 | 14 | Teslim ve ana README güncellemesi | ⏳ |
 
@@ -180,3 +180,20 @@ Pipeline: `Imputer` (medyan, yalnızca eğitimde öğrenilir) → `VectorAssembl
 
 ![Özellik önemi](ciktilar/grafikler/11_ozellik_onemi.png)
 ![Hata analizi](ciktilar/grafikler/11_hata_analizi.png)
+
+### Adım 12 · Büyük veri deneyi: ölçek, Spark vs scikit-learn, önbellek
+| Eğitim satırı | Spark GBT süre | Spark PR-AUC | scikit-learn süre | scikit-learn AP |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 bin | 40 sn | 0,601 | 5 sn | 0,618 |
+| 1 milyon | 53 sn | 0,628 | 3 sn | 0,625 |
+| 5 milyon | 127 sn | 0,630 | çalıştırılmadı* | – |
+| 6,17 milyon | 144 sn | 0,632 | çalıştırılmadı* | – |
+
+\* Veriyi pandas'a çekmenin tahmini bellek ihtiyacı boş RAM'in %60'ını aştığı için güvenlik eşiğiyle atlandı.
+
+* **Ölçek:** Veri 62 kat büyüdü, Spark'ın süresi 3,6 kat arttı. Küçük veride sürenin çoğu Spark'ın sabit maliyeti. Başarı 1 milyon satırdan sonra doyuyor.
+* **Spark vs scikit-learn:** Belleğe sığan veride scikit-learn çok daha hızlı. Spark'ın değeri, belleği aşan veriyi işleyebilmesi ve yatay ölçeklenebilmesi.
+* **Önbellek (1 M satır):** LR 10,1 → 4,5 sn (2,2 kat). GBT 58,2 → 53,5 sn (%8), çünkü GBT girdiyi zaten kendi içinde önbelleğe alıyor.
+* Tablolar: `ciktilar/12_olcek_deneyi.csv`, `ciktilar/12_cache_deneyi.csv`
+
+![Ölçek ve önbellek](ciktilar/grafikler/12_olcek_cache.png)
