@@ -21,7 +21,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ✅ |
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ✅ |
 | 7 | Basit karşılaştırma modeli (baseline) | ✅ |
-| 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ⏳ |
+| 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ✅ |
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ⏳ |
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ⏳ |
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ⏳ |
@@ -120,3 +120,21 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 * Tablo: `ciktilar/07_baseline_sonuclari.csv`
 
 ![Baseline](ciktilar/grafikler/07_baseline.png)
+
+### Adım 8 · MLlib modelleri
+Pipeline: `Imputer` (medyan, yalnızca eğitimde öğrenilir) → `VectorAssembler` → [`StandardScaler`, yalnızca LR] → model. Pozitif sınıfa 9,4 kat ağırlık (`weightCol`). Ayarlar eğitimin %10 örneğinde seçildi, son modeller **6,17 M satırın tamamında** eğitildi.
+
+| Model (test 2018–2020) | PR-AUC | ROC-AUC | Precision | Recall | F1 | Eğitim süresi |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| B2 Eşiğe yakınlık (çıta) | 0,559 | 0,876 | 0,513 | 0,651 | 0,574 | – |
+| Logistic Regression | 0,579 | 0,884 | 0,518 | 0,675 | 0,586 | 12 sn |
+| Random Forest (40 ağaç, derinlik 12) | 0,620 | 0,890 | 0,573 | 0,622 | 0,596 | 168 sn |
+| **GBT (50 iterasyon, derinlik 7)** | **0,632** | **0,895** | **0,578** | **0,632** | **0,604** | 155 sn |
+
+* **En iyi model GBT:** PR-AUC'de çıtaya göre +0,073. Ek testte (2021–2025) de PR-AUC 0,633, yani iklim ısınırken model bozulmuyor.
+* **Bellek:** Random Forest önce `OutOfMemoryError` verdi. Çözüm: ara tablolar `DISK_ONLY`, `spark.memory.fraction=0.4`, `maxMemoryInMB=128`.
+* **Önbellek:** Eğitim sonuçları `data/ml/adim8/` klasöründe (GitHub'a gönderilmez). Sıfırdan eğitmek için `YENIDEN_EGIT = True`.
+* Tablolar: `ciktilar/08_model_sonuclari.csv`, `ciktilar/08_egitim_sureleri.csv`
+
+![Model karşılaştırma](ciktilar/grafikler/08_model_karsilastirma.png)
+![Eğitim süreleri](ciktilar/grafikler/08_egitim_sureleri.png)
