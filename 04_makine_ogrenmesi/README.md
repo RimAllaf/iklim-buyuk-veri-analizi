@@ -19,7 +19,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ✅ |
 | 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ✅ |
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ✅ |
-| 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ⏳ |
+| 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ✅ |
 | 7 | Basit karşılaştırma modeli (baseline) | ⏳ |
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ⏳ |
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ⏳ |
@@ -92,3 +92,17 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 * Tablo: `ciktilar/05_ozellik_ozeti.csv`
 
 ![Özellik korelasyonu](ciktilar/grafikler/05_ozellik_korelasyon.png)
+
+### Adım 6 · Zamana göre bölme
+| Küme | Yıllar | Satır | Pozitif oran |
+| :--- | :--- | ---: | ---: |
+| Eğitim | 1995–2014 | 6.169.442 | %9,65 |
+| Doğrulama | 2015–2017 | 1.039.603 | %12,19 |
+| Test | 2018–2020 | 1.016.639 | %15,32 |
+| Ek test | 2021–2025 | 1.598.232 | %15,42 |
+
+* **Rastgele bölme yapılmadı.** Komşu günlerin özellikleri neredeyse aynı olduğu için rastgele bölmede test verisinden bilgi sızar ve başarı olduğundan yüksek çıkar.
+* Pozitif oran zamanla artıyor (*prior shift*). Karar eşiği doğrulama kümesinde seçilecek, ana ölçüt eşikten bağımsız PR-AUC olacak.
+* Tablolar: `ciktilar/06_zaman_bolmesi.csv`, `ciktilar/06_bolge_kume.csv`
+
+![Zaman bölmesi](ciktilar/grafikler/06_zaman_bolmesi.png)
