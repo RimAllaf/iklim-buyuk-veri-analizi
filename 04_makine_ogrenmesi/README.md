@@ -17,7 +17,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 1 | Ortam kurulumu, klasör iskeleti | ✅ |
 | 2 | Temiz verinin yüklenmesi (Colab / Drive / yerel) | ✅ |
 | 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ✅ |
-| 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ⏳ |
+| 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ✅ |
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ⏳ |
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ⏳ |
 | 7 | Basit karşılaştırma modeli (baseline) | ⏳ |
@@ -65,3 +65,20 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 * Tablolar: `ciktilar/03_filtre_ozeti.csv`, `ciktilar/03_bolge_filtre.csv` · Grafik: `ciktilar/grafikler/03_filtre_hunisi.png`
 
 ![Filtre hunisi](ciktilar/grafikler/03_filtre_hunisi.png)
+
+### Adım 4 · Etiket (istasyon-ay bazlı 90. persentil)
+* **11.808 istasyon-ay eşiği** hesaplandı (1.022 istasyon, yalnızca 1995–2014 verisinden; Spark'ta `percentile_approx`, 2,8 sn).
+* Etiketli veri: **10.062.133 gün**, bunların **1.150.920'si (%11,4) aşırı sıcak gün**. Sınıflar dengesiz olduğu için PR-AUC, recall ve F1 kullanılacak.
+* **Isınma bulgusu:** Aynı eşikle aşırı sıcak gün oranı her bölgede artıyor.
+
+| Bölge | 1995–2014 (baz) | 2015–2020 | 2021–2025 |
+| :--- | ---: | ---: | ---: |
+| Türkiye | %9,5 | %11,2 | %15,2 |
+| Akdeniz | %9,5 | %12,8 | %16,7 |
+| Balkanlar | %9,5 | %13,5 | %16,9 |
+| Orta Avrupa | %9,7 | %14,5 | %15,2 |
+| Kuzey Avrupa | %9,6 | %12,0 | %15,0 |
+
+* Tablolar: `ciktilar/04_istasyon_ay_esikleri.csv`, `ciktilar/04_sinif_dagilimi_yil_bolge.csv`, `ciktilar/04_sinif_dagilimi_donem.csv`
+
+![Sınıf dağılımı](ciktilar/grafikler/04_sinif_dagilimi_yillik.png)
