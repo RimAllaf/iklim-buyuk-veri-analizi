@@ -1,0 +1,6 @@
+adim,satir,elenen,kalan_yuzde
+Ham temiz veri,23983762,0,100.0
+tmax dolu,19888276,4095486,82.9
+Gerçek ölçüm (~tmax_tahmin),16696497,3191779,69.6
+Aykırı değil (~tmax_aykiri),16691443,5054,69.6
+A sınıfı istasyon (broadcast join),10723113,5968330,44.7
