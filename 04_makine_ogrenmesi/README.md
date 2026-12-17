@@ -16,7 +16,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | :--- | :--- | :---: |
 | 1 | Ortam kurulumu, klasör iskeleti | ✅ |
 | 2 | Temiz verinin yüklenmesi (Colab / Drive / yerel) | ✅ |
-| 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ⏳ |
+| 3 | Kaliteli veri seçimi (`~tmax_tahmin`, `~tmax_aykiri`, A sınıfı istasyonlar) | ✅ |
 | 4 | Etiket: istasyon-ay bazlı 90. persentil eşiği | ⏳ |
 | 5 | Özellik mühendisliği (Spark Window: lag, hareketli ortalama, mevsim) | ⏳ |
 | 6 | Zamana göre bölme (eğitim 1995–2014 · doğrulama 2015–2017 · test 2018–2020 · ek test 2021–2025) | ⏳ |
@@ -50,3 +50,18 @@ pip install -r 04_makine_ogrenmesi/requirements.txt
 ### Adım 2 · Veri yükleme
 * 31 yıllık Parquet dosyası Spark ile okundu: **23.983.762 satır · 52 kolon · 3.536 istasyon** (Öğrenci 2'nin raporuyla birebir aynı).
 * Tüm verinin okunup sayılması yerel Spark'ta **3,5 saniye** sürdü (12 çekirdek, 8 GB driver belleği).
+
+### Adım 3 · Kaliteli veri seçimi
+| Filtre | Kalan satır | Kalan % |
+| :--- | ---: | ---: |
+| Ham temiz veri | 23.983.762 | 100,0 |
+| `tmax` dolu | 19.888.276 | 82,9 |
+| Gerçek ölçüm (`~tmax_tahmin`) | 16.696.497 | 69,6 |
+| Aykırı değil (`~tmax_aykiri`) | 16.691.443 | 69,6 |
+| A sınıfı istasyon (broadcast join) | **10.723.113** | **44,7** |
+
+* Modelde **1.100 istasyon** kaldı: Orta Avrupa 693, Kuzey Avrupa 182, Akdeniz 164, Balkanlar 33, Türkiye 28.
+* Fiziksel planda `BroadcastHashJoin` doğrulandı.
+* Tablolar: `ciktilar/03_filtre_ozeti.csv`, `ciktilar/03_bolge_filtre.csv` · Grafik: `ciktilar/grafikler/03_filtre_hunisi.png`
+
+![Filtre hunisi](ciktilar/grafikler/03_filtre_hunisi.png)
