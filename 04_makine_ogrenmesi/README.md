@@ -24,7 +24,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 8 | MLlib modelleri: Logistic Regression, Random Forest, GBT | ✅ |
 | 9 | Ek regresyon modeli: yarının `tmax` tahmini | ✅ |
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ✅ |
-| 11 | Modelin açıklanması: özellik önemi, hata analizi | ⏳ |
+| 11 | Modelin açıklanması: özellik önemi, hata analizi | ✅ |
 | 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ⏳ |
 | 13 | Rapor (`model_raporu.md`) | ⏳ |
 | 14 | Teslim ve ana README güncellemesi | ⏳ |
@@ -163,3 +163,20 @@ Pipeline: `Imputer` (medyan, yalnızca eğitimde öğrenilir) → `VectorAssembl
 ![PR ve ROC](ciktilar/grafikler/10_pr_roc_egrileri.png)
 ![Karışıklık matrisi](ciktilar/grafikler/10_karisiklik_matrisi.png)
 ![Bölge ve yıl](ciktilar/grafikler/10_bolge_yil_basari.png)
+
+### Adım 11 · Modelin açıklanması
+* **Özellik önemi:** GBT kararlarının %62'si `fark_esik_yarin` özelliğinden geliyor. Ardından mevsim (`doy_cos`, `doy_sin`), enlem ve basınç geliyor. Bu özellikler tek başına hedefle ilişkisiz, ama etkileşim içinde değerli. ML'nin basit kurallara göre kazancı buradan geliyor.
+* **Hata analizi (sıcak hava dalgasının evreleri):**
+
+| Durum | GBT "aşırı" dedi | Kalıcılık "aşırı" dedi |
+| :--- | ---: | ---: |
+| İlk gün (normal → aşırı) | **%25** | %0 |
+| Devam (aşırı → aşırı) | %94 | %100 |
+| Bitiş (aşırı → normal, yanlış alarm) | %72 | %100 |
+
+* **Zayıf nokta:** Dalganın başlangıcı ve bitişi. Bunlar atmosferik dolaşımdaki değişimlerden kaynaklanıyor ve tek istasyonun geçmişinde görünmüyor. Geliştirmek için mekânsal özellikler (komşu istasyonlar, hava tahmini modeli çıktıları) eklenebilir.
+* **Aylar:** Recall Nisan–Ekim arasında %66–70, kışın %49–53.
+* Tablolar: `ciktilar/11_ozellik_onemi.csv`, `ciktilar/11_hata_analizi_dalga.csv`, `ciktilar/11_hata_analizi_aylik.csv`
+
+![Özellik önemi](ciktilar/grafikler/11_ozellik_onemi.png)
+![Hata analizi](ciktilar/grafikler/11_hata_analizi.png)
