@@ -2,7 +2,15 @@
 
 **Öğrenci 4:** Tuana Ünal  
 **Girdi:** `data/clean/weather_clean/` (Öğrenci 2, 23.983.762 satır) ve `data/clean/stations_metadata_temiz.csv`  
-**Durum:** 🚧 Çalışma sürüyor. Her adım ayrı bir commit olarak eklenir.
+**Durum:** ✅ Tamamlandı. Her adım ayrı bir commit olarak eklendi.  
+**Rapor:** [`model_raporu.md`](model_raporu.md) · **Notebook:** [`04_makine_ogrenmesi.ipynb`](04_makine_ogrenmesi.ipynb)
+
+### Özet sonuç
+* **En iyi model GBT:** Test (2018–2020) PR-AUC **0,632**. En güçlü basit kural 0,559, rastgele tahmin 0,153.
+* **Yakalanan aşırı sıcak gün:** %63. Uyarıların %58'i doğru.
+* **Zamana dayanıklı:** 2021–2025'te PR-AUC 0,633. Aynı eşikle aşırı sıcak gün oranı %9,5'ten %15–17'ye çıkmasına rağmen başarı düşmedi.
+* **Regresyon:** Yarının en yüksek sıcaklığı ±2,0 °C hatayla tahmin ediliyor (R² 0,917).
+* **Ölçek:** Spark GBT 6,17 milyon satırda 144 sn sürdü. Başarı 1 milyon satırdan sonra doyuyor.
 
 ## Araştırma Sorusu
 > Geçmiş günlerin hava ölçümlerine bakarak, bir istasyonda **yarın aşırı sıcak bir gün** olacağını büyük veri üzerinde tahmin edebilir miyiz?
@@ -26,7 +34,7 @@ Ek olarak yarının `tmax` değeri için bir **regresyon** modeli kurulur.
 | 10 | Değerlendirme: PR-AUC, ROC-AUC, F1, karışıklık matrisi, bölge/yıl kırılımı | ✅ |
 | 11 | Modelin açıklanması: özellik önemi, hata analizi | ✅ |
 | 12 | Büyük veri deneyi: 100K / 1M / 5M / tam veri, `cache()`, Spark vs scikit-learn | ✅ |
-| 13 | Rapor (`model_raporu.md`) | ⏳ |
+| 13 | Rapor (`model_raporu.md`) | ✅ |
 | 14 | Teslim ve ana README güncellemesi | ⏳ |
 
 ## Ortam
