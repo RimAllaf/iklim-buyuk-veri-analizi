@@ -62,6 +62,7 @@ Ham veri kalite kontrolünden geçirilip temizlendi. **Sonraki adımlar (Spark a
 * **Toplam Satır Sayısı:** **23.983.762 satır** · 3.536 istasyon · 52 kolon · 188,6 MB
 * **Google Drive (`weather_clean/` ve `stations_metadata_temiz.csv`):** https://drive.google.com/drive/folders/1VM-SRVtqG3g6j83D6RXRvurhcOqgSIY6?usp=sharing
 * **Spark ile okuma:** `spark.read.parquet("data/clean/weather_clean")` (Windows notu ve test: [`02_veri_temizleme/spark_okuma_testi.ipynb`](02_veri_temizleme/spark_okuma_testi.ipynb))
+* **Bu veriyi kullanan adımlar:** Spark aggregation ([`03_spark_aggregation/`](03_spark_aggregation/)) ve makine öğrenmesi ([`04_makine_ogrenmesi/`](04_makine_ogrenmesi/)); makine öğrenmesi adımı ayrıca kalite işaretlerini ve `A` sınıfı istasyonları kullanıyor.
 
 ### Yapılan Temizlik (Özet)
 | İşlem | Etkilenen |
